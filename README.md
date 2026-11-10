@@ -81,4 +81,6 @@ Until real headshots arrive, advocates show an elegant monogram card. Avoid usin
 
 ## Deploying
 
-Any Node host works: Vercel (the simplest), Azure App Service or a VPS. Set the environment variables in the host. The in-memory rate limiter suits a single server; on serverless or multi-instance hosting, move it to Redis (e.g. Upstash).
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the full Truehost cPanel walkthrough (Node.js app, environment variables, SSL, and the DNS records that point email at Microsoft 365).
+
+The app runs through `server.js`, the entry point cPanel/Passenger starts. Any Node host works the same way: set the environment variables, run `npm install && npm run build`, then start `server.js` (or `npm start`).

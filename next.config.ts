@@ -14,6 +14,20 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
+  // Keep one canonical hostname: bare domain redirects to www.
+  async redirects() {
+    const host = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.drcokenyaririadvocatesllp.africa").host;
+    const bare = host.replace(/^www\./, "");
+    if (bare === host) return [];
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: bare }],
+        destination: `https://${host}/:path*`,
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
