@@ -9,9 +9,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Self-contained build for upload hosting: .next/standalone holds the app
+  // plus only the dependencies it actually uses.
+  output: "standalone",
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // No native image optimiser on shared hosting, so images are served as-is.
+    unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   // Keep one canonical hostname: bare domain redirects to www.
