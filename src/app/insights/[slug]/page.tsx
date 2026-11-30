@@ -82,7 +82,7 @@ export default async function PostPage({ params }: PageProps<"/insights/[slug]">
           </div>
           {author && (
             <Link href={`/advocates/${author.slug}`} className="group mt-14 flex items-center gap-5 border-t border-line pt-8">
-              <Portrait name={author.name} className="!w-20 [&>span]:text-2xl" />
+              <Portrait name={author.name} src={author.photo} className="!w-20 [&>span]:text-2xl" />
               <span className="flex flex-col">
                 <span className="text-xs tracking-[0.08em] text-gold-700 uppercase">Written by</span>
                 <span className="font-serif text-xl text-navy-900 group-hover:text-gold-700">{author.name}</span>

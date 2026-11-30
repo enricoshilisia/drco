@@ -53,7 +53,7 @@ export default async function AdvocatePage({ params }: PageProps<"/advocates/[sl
       <section className="bg-ivory">
         <div className="container-x grid gap-14 pb-24 lg:grid-cols-[360px_1fr]">
           <div className="-mt-10 flex flex-col gap-6">
-            <Portrait name={a.name} className="border border-line shadow-[0_12px_28px_rgba(15,27,45,0.12)]" />
+            <Portrait name={a.name} src={a.photo} className="border border-line shadow-[0_12px_28px_rgba(15,27,45,0.12)]" />
             <div className="flex flex-col gap-3 border border-line bg-white p-6 text-sm">
               <a href={`mailto:${a.email}`} className="text-gold-700 hover:underline">{a.email}</a>
               <Link href="/contact#consultation" className="btn-navy mt-2 w-full">Book a consultation</Link>

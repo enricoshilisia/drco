@@ -111,7 +111,7 @@ export default async function PracticePage({ params }: PageProps<"/practice-area
                   {team.map((a) => (
                     <li key={a.slug}>
                       <Link href={`/advocates/${a.slug}`} className="group flex items-center gap-4">
-                        <Portrait name={a.name} className="!w-16 !text-lg [&>span]:text-xl" />
+                        <Portrait name={a.name} src={a.photo} className="!w-16 !text-lg [&>span]:text-xl" />
                         <span className="flex flex-col">
                           <span className="font-serif text-lg text-navy-900 group-hover:text-gold-700">{a.name}</span>
                           <span className="text-[13px] text-stone-light">{a.role}</span>

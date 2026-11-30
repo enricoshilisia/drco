@@ -153,7 +153,7 @@ export default function Home() {
             // Single advocate: a feature row reads better than a lone card in a grid.
             <div className="grid items-center gap-12 lg:grid-cols-[320px_1fr]">
               <Reveal from="left">
-                <Portrait name={advocates[0].name} className="border border-line" />
+                <Portrait name={advocates[0].name} src={advocates[0].photo} className="border border-line" />
               </Reveal>
               <Reveal from="right" delay={120} className="flex flex-col gap-4">
                 <h3 className="text-3xl text-navy-900">{advocates[0].name}</h3>
@@ -174,7 +174,7 @@ export default function Home() {
             <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {advocates.map((a, i) => (
                 <Reveal key={a.slug} delay={i * 120}><Link href={`/advocates/${a.slug}`} className="group flex flex-col gap-4">
-                  <Portrait name={a.name} className="transition-colors group-hover:bg-parchment" />
+                  <Portrait name={a.name} src={a.photo} className="transition-colors group-hover:bg-parchment" />
                   <div className="flex flex-col gap-1">
                     <h3 className="text-[19px] font-medium text-navy-900 group-hover:text-gold-700">{a.name}</h3>
                     <span className="text-[13px] tracking-[0.03em] text-gold-700">

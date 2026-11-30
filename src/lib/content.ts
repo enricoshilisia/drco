@@ -248,6 +248,8 @@ export type Advocate = {
   admissions: string[];
   practiceSlugs: string[];
   email: string;
+  /** Headshot in /public/images; falls back to a monogram when absent. */
+  photo?: string;
 };
 
 export const advocates: Advocate[] = [
@@ -274,6 +276,7 @@ export const advocates: Advocate[] = [
       "immigration-regulatory",
     ],
     email: "kenyariri@drcokenyaririadvocatesllp.africa",
+    photo: "/images/dr-christopher-kenyariri.jpg",
   },
 ];
 

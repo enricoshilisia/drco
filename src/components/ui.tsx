@@ -120,9 +120,16 @@ export function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
   );
 }
 
-export function Portrait({ name, className = "" }: { name: string; className?: string }) {
-  // Placeholder until professional headshots are supplied. Honorifics and middle
-  // initials are skipped, so "Dr. Christopher O. Kenyariri" gives "CK".
+export function Portrait({ name, src, className = "" }: { name: string; src?: string; className?: string }) {
+  if (src) {
+    return (
+      <div className={`relative aspect-[3/4] w-full overflow-hidden rounded-[3px] bg-sand ${className}`}>
+        <Image src={src} alt={name} fill sizes="(min-width:1024px) 360px, 100vw" className="object-cover object-top" />
+      </div>
+    );
+  }
+  // Fallback until a headshot is supplied. Honorifics and middle initials are
+  // skipped, so "Dr. Christopher O. Kenyariri" gives "CK".
   const parts = name.split(/\s+/).filter((w) => !/^(dr|mr|mrs|ms|prof|hon|adv)\.?$/i.test(w) && !/^[A-Za-z]\.$/.test(w));
   const initials = ((parts[0]?.[0] ?? "") + (parts.length > 1 ? (parts.at(-1)?.[0] ?? "") : "")).toUpperCase();
   return (
