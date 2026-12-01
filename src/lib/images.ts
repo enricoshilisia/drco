@@ -1,6 +1,6 @@
-// Photography. Unsplash images are placeholders — swap each `src` for the
-// firm's own photos (put files in /public/images and use "/images/<file>.jpg").
-// See README → "Images you need to supply".
+// Photography. Photographs of the firm's own chambers live in /public/images.
+// The remaining Unsplash images are placeholders — swap each `src` for a real
+// photograph as it becomes available. See README → "Images you need to supply".
 
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1920&q=80`;
 
@@ -10,12 +10,12 @@ export const images = {
   hero: { src: unsplash("1611348524140-53c9a25263d6"), alt: "Nairobi city skyline at dusk" },
   chambers: { src: unsplash("1606836591695-4d58a73eba1e"), alt: "Glass-walled meeting room in the firm's chambers" },
   library: { src: unsplash("1505664194779-8beaceb93744"), alt: "Law library with bound volumes and busts" },
-  reception: { src: unsplash("1604328698692-f76ea9498e76"), alt: "Bright reception and client lounge" },
+  reception: { src: "/images/office-corridor.jpg", alt: "Corridor leading to the firm's consultation rooms" },
   office: [
-    { src: unsplash("1497366811353-6870744d04b2"), alt: "Boardroom with city views" },
-    { src: unsplash("1604328698692-f76ea9498e76"), alt: "Client reception area" },
-    { src: unsplash("1497366216548-37526070297c"), alt: "Office corridor" },
-    { src: unsplash("1497215728101-856f4ea42174"), alt: "Quiet workspace overlooking the city" },
+    { src: "/images/office-reception.jpg", alt: "Reception desk at DRCO Kenyariri Advocates LLP, Argwings Kodhek Road, Nairobi" },
+    { src: "/images/office-waiting.jpg", alt: "Client waiting area at the firm's chambers" },
+    { src: "/images/office-credentials.jpg", alt: "Admission and graduation portraits of Dr. Christopher O. Kenyariri" },
+    { src: "/images/office-chambers.jpg", alt: "Dr. Christopher O. Kenyariri at work in his chambers" },
   ],
   practice: {
     "international-economic-investment": { src: unsplash("1436450412740-6b988f486c6b"), alt: "Columns of a public institution" },
