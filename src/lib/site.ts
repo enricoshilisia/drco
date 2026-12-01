@@ -43,10 +43,15 @@ export const site = {
   bookingsUrl: process.env.NEXT_PUBLIC_BOOKINGS_URL ?? "",
   mapEmbedUrl:
     "https://www.google.com/maps?q=Sandalwood+Garden,+Argwings+Kodhek+Road,+Nairobi&output=embed",
-  social: {
-    linkedin: "https://www.linkedin.com/company/drco-kenyariri-advocates",
-    x: "https://x.com/drcokenyariri",
-  },
+  // Other names the firm is searched by. Published as schema.org alternateName
+  // so a query for any of them resolves to this site.
+  alsoKnownAs: ["DRCO Kenyariri Advocates", "Kenyariri Advocates", "DRCO Kenyariri Advocates LLP Nairobi"],
+  // The firm's Google Business Profile, as a public Maps link. Published in
+  // sameAs/hasMap so Google can tie the listing and this site to one entity.
+  googleMapsUrl: "https://www.google.com/maps?cid=13337562114628625493",
+  // Confirmed profiles only. Anything listed here is published as schema.org
+  // sameAs, and a URL that 404s weakens entity matching rather than helping it.
+  social: {} as Record<string, string>,
   stats: [
     { value: "25+", label: "Years in practice" },
     { value: "600+", label: "Matters concluded" },

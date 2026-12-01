@@ -3,7 +3,7 @@ import { Fraunces, Work_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WhatsAppFab } from "@/components/ui";
-import { JsonLd, legalServiceSchema } from "@/lib/jsonld";
+import { JsonLd, legalServiceSchema, webSiteSchema } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -52,14 +52,17 @@ export const viewport: Viewport = { themeColor: "#0E1A2B" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-KE" className={`${fraunces.variable} ${workSans.variable} antialiased`}>
+    // The inline script below adds "js" to this element before React hydrates, so
+    // the server and client class lists differ by design; suppressHydrationWarning
+    // applies to this element's own attributes only, not to anything inside it.
+    <html lang="en-KE" className={`${fraunces.variable} ${workSans.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* Marks the page as JS-capable before first paint, so scroll-reveal
             elements can start hidden without a flash — and stay visible if JS is off. */}
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("js")` }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <JsonLd data={legalServiceSchema()} />
+        <JsonLd data={[legalServiceSchema(), webSiteSchema()]} />
         <Header />
         <main id="main" className="flex-1">
           {children}

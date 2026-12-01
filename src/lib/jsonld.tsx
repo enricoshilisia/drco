@@ -1,4 +1,5 @@
-﻿import { absoluteUrl, site } from "./site";
+﻿import { advocates } from "./content";
+import { absoluteUrl, site } from "./site";
 
 export function JsonLd({ data }: { data: object | object[] }) {
   return (
@@ -10,6 +11,7 @@ export function JsonLd({ data }: { data: object | object[] }) {
 }
 
 export const orgId = absoluteUrl("/#organization");
+export const siteId = absoluteUrl("/#website");
 
 export function legalServiceSchema() {
   return {
@@ -17,7 +19,7 @@ export function legalServiceSchema() {
     "@type": ["LegalService", "LocalBusiness"],
     "@id": orgId,
     name: site.legalName,
-    alternateName: site.name,
+    alternateName: [...site.alsoKnownAs],
     description: site.description,
     url: site.url,
     logo: absoluteUrl("/logo.png"),
@@ -38,7 +40,38 @@ export function legalServiceSchema() {
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
     openingHoursSpecification: site.openingHoursSpec.map((h) => ({ "@type": "OpeningHoursSpecification", ...h })),
     areaServed: site.areaServed.map((name) => ({ "@type": "Country", name })),
-    sameAs: Object.values(site.social),
+    hasMap: site.googleMapsUrl,
+    founder: founderSchema(),
+    // Confirmed profiles elsewhere on the web. The Google Business Profile is the
+    // important one: it is what ties this site and the Maps listing to one entity.
+    sameAs: [site.googleMapsUrl, ...Object.values(site.social)],
+  };
+}
+
+function founderSchema() {
+  const founder = advocates[0];
+  if (!founder) return undefined;
+  return {
+    "@type": "Person",
+    name: founder.name,
+    jobTitle: founder.role,
+    url: absoluteUrl(`/advocates/${founder.slug}`),
+    image: founder.photo ? absoluteUrl(founder.photo) : undefined,
+    worksFor: { "@id": orgId },
+  };
+}
+
+/** Tells Google which name to display for the site itself in search results. */
+export function webSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": siteId,
+    url: site.url,
+    name: site.name,
+    alternateName: [...site.alsoKnownAs],
+    inLanguage: site.locale.replace("_", "-"),
+    publisher: { "@id": orgId },
   };
 }
 
