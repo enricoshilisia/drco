@@ -2,13 +2,16 @@
 
 import { headers } from "next/headers";
 import { z } from "zod";
-import { practiceAreas } from "@/lib/content";
+import { getBook, practiceAreas } from "@/lib/content";
 import { sendMail } from "@/lib/graph";
 import {
+  bookOrderAcknowledgmentEmail,
+  bookOrderNotificationEmail,
   clientAcknowledgmentEmail,
   firmNotificationEmail,
   newsletterNotificationEmail,
   newsletterWelcomeEmail,
+  type BookOrderEmailData,
   type InquiryEmailData,
 } from "@/lib/email-templates";
 import { rateLimit } from "@/lib/rate-limit";
@@ -164,4 +167,106 @@ export async function subscribeNewsletter(_prev: FormState, formData: FormData):
     return { status: "error", message: "Something went wrong. Please try again." };
   }
   return { status: "success", message: "Thank you — you're subscribed." };
+}
+
+// ---------------------------------------------------------------------------
+// Book orders
+//
+// Payment is confirmed manually for now: the buyer pays to the Paybill, then
+// submits the M-Pesa confirmation code here. Nothing is charged by this action
+// and the code is not verified — it is a claim by the buyer, which the firm
+// checks against the Paybill statement before dispatching. A Daraja STK push
+// can replace that step later without changing the form.
+// ---------------------------------------------------------------------------
+
+// M-Pesa confirmation codes are ten alphanumeric characters, e.g. "TFJ4K2M9QX".
+const MPESA_CODE = /^[A-Z0-9]{10}$/;
+
+const bookOrderSchema = z
+  .object({
+    book: z.string().refine((v) => Boolean(getBook(v)), "Please choose a title"),
+    name: z.string().trim().min(2, "Please enter your full name").max(120),
+    email: z.email("Please enter a valid email address").max(200),
+    phone: z.string().trim().min(7, "Please enter a phone number we can reach you on").max(40),
+    quantity: z.coerce.number().int().min(1, "Minimum of one copy").max(50, "Please contact us for bulk orders"),
+    mpesaCode: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(MPESA_CODE, "Enter the 10-character code from your M-Pesa message, e.g. TFJ4K2M9QX"),
+    fulfilment: z.enum(["Collect from chambers", "Delivery within Nairobi", "Courier outside Nairobi"]),
+    address: z.string().trim().max(500).optional().default(""),
+    notes: z.string().trim().max(1000).optional().default(""),
+    consent: z.literal(true, "Please confirm you have read the privacy notice"),
+  })
+  .refine((v) => v.fulfilment === "Collect from chambers" || v.address.length > 5, {
+    path: ["address"],
+    message: "Please give us a delivery address",
+  });
+
+export async function submitBookOrder(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (isBot(formData)) return { status: "success", reference: "DK-RECEIVED" };
+  if (!rateLimit(`order:${await clientIp()}`, 5)) {
+    return { status: "error", message: "Too many submissions. Please call us or try again in a few minutes." };
+  }
+
+  const parsed = bookOrderSchema.safeParse({
+    book: formData.get("book"),
+    name: formData.get("name"),
+    email: formData.get("email"),
+    phone: formData.get("phone"),
+    quantity: formData.get("quantity"),
+    mpesaCode: formData.get("mpesaCode"),
+    fulfilment: formData.get("fulfilment"),
+    address: formData.get("address") ?? "",
+    notes: formData.get("notes") ?? "",
+    consent: formData.get("consent") === "on",
+  });
+
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: z.flattenError(parsed.error).fieldErrors,
+    };
+  }
+
+  const v = parsed.data;
+  const title = getBook(v.book)!;
+  const data: BookOrderEmailData = {
+    reference: makeReference(),
+    name: v.name,
+    email: v.email,
+    phone: v.phone,
+    bookTitle: title.title,
+    quantity: v.quantity,
+    totalKes: title.priceKes * v.quantity,
+    mpesaCode: v.mpesaCode,
+    fulfilment: v.fulfilment,
+    address: v.address,
+    notes: v.notes,
+    submittedAt: new Date().toLocaleString("en-KE", { timeZone: "Africa/Nairobi", dateStyle: "full", timeStyle: "short" }),
+  };
+
+  try {
+    await sendMail({
+      to: [{ address: process.env.ORDERS_INBOX || process.env.INQUIRY_INBOX || site.email }],
+      replyTo: [{ address: v.email, name: v.name }],
+      subject: `Book order ${data.reference} · ${title.title} ×${v.quantity} · M-Pesa ${v.mpesaCode}`,
+      html: bookOrderNotificationEmail(data),
+    });
+    await sendMail({
+      to: [{ address: v.email, name: v.name }],
+      subject: `Your order ${data.reference} — ${title.title}`,
+      html: bookOrderAcknowledgmentEmail(data),
+    });
+  } catch (err) {
+    console.error("[order] email failed", err);
+    return {
+      status: "error",
+      message: `We couldn't record your order just now. Please call ${site.phone} or email ${site.email} with your M-Pesa code.`,
+    };
+  }
+
+  return { status: "success", reference: data.reference };
 }

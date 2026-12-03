@@ -52,6 +52,17 @@ export const site = {
   // Confirmed profiles only. Anything listed here is published as schema.org
   // sameAs, and a URL that 404s weakens entity matching rather than helping it.
   social: {} as Record<string, string>,
+  // M-Pesa for book sales. Payment is confirmed manually today: the buyer pays,
+  // then submits the M-Pesa confirmation code with their order. Swap for a
+  // Daraja STK push later without changing the page around it.
+  mpesa: {
+    // TODO: replace with the firm's real Paybill before publishing the page.
+    paybill: "000000",
+    accountName: "DRCO Kenyariri Advocates LLP",
+    // What the buyer types in the "Account no." field on M-Pesa.
+    accountRef: "BOOKS",
+    configured: false,
+  },
   stats: [
     { value: "25+", label: "Years in practice" },
     { value: "600+", label: "Matters concluded" },
@@ -64,6 +75,7 @@ export const nav = [
   { href: "/practice-areas", label: "Practice Areas" },
   { href: "/about", label: "About" },
   { href: "/advocates", label: "Advocates" },
+  { href: "/publications", label: "Publications" },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
 ] as const;

@@ -102,3 +102,61 @@ export function newsletterWelcomeEmail() {
 <p>Kind regards,<br>${esc(site.name)}</p>`,
   );
 }
+
+export type BookOrderEmailData = {
+  reference: string;
+  name: string;
+  email: string;
+  phone: string;
+  bookTitle: string;
+  quantity: number;
+  totalKes: number;
+  mpesaCode: string;
+  fulfilment: string;
+  address: string;
+  notes: string;
+  submittedAt: string;
+};
+
+const money = (kes: number) => `KES ${kes.toLocaleString("en-KE")}`;
+
+/** Escapes, then turns newlines in a free-text field into email-safe breaks. */
+const block = (s: string) => esc(s).replace(/\r?\n/g, "<br>");
+
+export function bookOrderNotificationEmail(d: BookOrderEmailData) {
+  return layout(
+    `Book order ${d.reference}`,
+    `<p style="margin:0 0 20px;">A book order has been placed and the buyer has supplied an M-Pesa confirmation code. Verify the code against the Paybill statement before dispatching.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+${row("Reference", esc(d.reference))}
+${row("M-Pesa code", `<strong style="font-family:monospace;font-size:16px;letter-spacing:1px;">${esc(d.mpesaCode)}</strong>`)}
+${row("Amount stated", `<strong>${esc(money(d.totalKes))}</strong>`)}
+${row("Title", esc(d.bookTitle))}
+${row("Quantity", String(d.quantity))}
+${row("Buyer", esc(d.name))}
+${row("Email", `<a href="mailto:${esc(d.email)}" style="color:#9A6F2E;">${esc(d.email)}</a>`)}
+${row("Phone", `<a href="tel:${esc(d.phone.replace(/[^+\d]/g, ""))}" style="color:#9A6F2E;">${esc(d.phone)}</a>`)}
+${row("Fulfilment", esc(d.fulfilment))}
+${d.address ? row("Address", block(d.address)) : ""}
+${d.notes ? row("Notes", block(d.notes)) : ""}
+${row("Received", esc(d.submittedAt))}
+</table>`,
+  );
+}
+
+export function bookOrderAcknowledgmentEmail(d: BookOrderEmailData) {
+  return layout(
+    "Thank you for your order",
+    `<p style="margin:0 0 16px;">Dear ${esc(d.name)},</p>
+<p style="margin:0 0 20px;">We have received your order and the M-Pesa confirmation code below. Once we have matched it against our Paybill statement we will be in touch to arrange collection or delivery. This usually happens within one business day.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #E7E0D0;background:#FAF7F0;padding:4px 16px;margin-bottom:20px;">
+${row("Your reference", `<strong>${esc(d.reference)}</strong>`)}
+${row("Title", esc(d.bookTitle))}
+${row("Quantity", String(d.quantity))}
+${row("Total", `<strong>${esc(money(d.totalKes))}</strong>`)}
+${row("M-Pesa code", `<span style="font-family:monospace;letter-spacing:1px;">${esc(d.mpesaCode)}</span>`)}
+</table>
+<p style="margin:0 0 20px;">Please quote your reference in any correspondence. If anything above is wrong, reply to this email and we will correct it before dispatch.</p>
+<p style="margin:0;">With thanks,<br>${esc(site.legalName)}</p>`,
+  );
+}

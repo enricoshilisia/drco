@@ -29,6 +29,18 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M9 16h6" strokeLinecap="round" />
     </>
   ),
+  book: (
+    <>
+      <path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v16H5.5A1.5 1.5 0 0 0 4 20.5z" strokeLinejoin="round" />
+      <path d="M4 20.5A1.5 1.5 0 0 1 5.5 19H19v2H5.5A1.5 1.5 0 0 1 4 20.5zM8 7h7M8 10.5h7" strokeLinecap="round" />
+    </>
+  ),
+  seal: (
+    <>
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="M8.5 13.5 7 21l5-2.2L17 21l-1.5-7.5" strokeLinejoin="round" />
+    </>
+  ),
   globe: (
     <>
       <circle cx="12" cy="12" r="9" />

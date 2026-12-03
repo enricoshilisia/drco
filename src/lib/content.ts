@@ -12,7 +12,7 @@ export type PracticeArea = {
   keywords: string[];
 };
 
-export type IconName = "scales" | "briefcase" | "home" | "heart" | "badge" | "globe" | "passport";
+export type IconName = "scales" | "briefcase" | "home" | "heart" | "badge" | "globe" | "passport" | "book" | "seal";
 
 export const practiceAreas: PracticeArea[] = [
   {
@@ -208,6 +208,54 @@ export const practiceAreas: PracticeArea[] = [
     keywords: ["employment lawyer Nairobi", "unfair dismissal Kenya", "labour law advocate"],
   },
   {
+    slug: "notarial-commissioner-for-oaths",
+    title: "Notarial Services & Commissioner for Oaths",
+    short: "Notarisation, authentication and attestation of documents for use in Kenya and abroad, and the administering of oaths and affidavits.",
+    icon: "seal",
+    intro:
+      "Our founding partner is a Notary Public and a Commissioner for Oaths, so documents can be sworn, attested, notarised and prepared for use overseas in a single visit. We act for individuals, companies, embassies and diaspora clients who need Kenyan documents recognised abroad, or foreign documents given effect in Kenya.",
+    services: [
+      "Notarisation and authentication of documents for use outside Kenya",
+      "Administering oaths, affirmations and affidavits",
+      "Certification of true copies of originals",
+      "Attesting powers of attorney, including for use abroad",
+      "Statutory declarations and sworn statements",
+      "Preparing documents for apostille and embassy legalisation",
+      "Witnessing signatures on deeds and commercial agreements",
+    ],
+    whyUs: [
+      "Both a Notary Public and a Commissioner for Oaths in the same chambers, so most documents are completed in one appointment",
+      "Familiar with the requirements of foreign registries, embassies and universities, which is where incorrectly notarised documents usually fail",
+      "Same-day attendance for urgent documents, and attendance at your offices where a signatory cannot travel",
+    ],
+    faqs: [
+      {
+        q: "What is the difference between a Commissioner for Oaths and a Notary Public?",
+        a: "A Commissioner for Oaths administers oaths and affirmations on documents intended for use within Kenya, such as affidavits filed in Kenyan courts. A Notary Public authenticates documents for use outside Kenya, and a notarial seal is what foreign authorities look for. Many overseas transactions require notarisation rather than commissioning, and documents are routinely rejected abroad when the wrong one is used.",
+      },
+      {
+        q: "What should I bring to a notarisation appointment?",
+        a: "Bring the original document unsigned, your original identification — a national ID or passport — and, if you are signing for a company, evidence of your authority such as a board resolution. Do not sign the document in advance: a notary must witness the signature being made.",
+      },
+      {
+        q: "Will a Kenyan notarised document be accepted abroad?",
+        a: "Usually it must be legalised after notarisation, either by apostille or through the relevant embassy, depending on the destination country. We tell you at the appointment which route your document needs and prepare it accordingly.",
+      },
+      {
+        q: "How quickly can a document be notarised?",
+        a: "Most documents are completed during the appointment itself. Where a document also needs apostille or embassy legalisation, that step depends on the relevant office and typically adds a few working days.",
+      },
+    ],
+    keywords: [
+      "notary public Nairobi",
+      "commissioner for oaths Nairobi",
+      "notarisation services Kenya",
+      "affidavit Nairobi",
+      "document authentication Kenya",
+      "apostille Kenya",
+    ],
+  },
+  {
     slug: "immigration-regulatory",
     title: "Immigration & Regulatory",
     short: "Work permits, investor licensing and regulatory compliance for foreign nationals and enterprises.",
@@ -258,14 +306,20 @@ export const advocates: Advocate[] = [
     name: "Dr. Christopher O. Kenyariri",
     role: "Founding Partner",
     focus: "International Economic & Investment Law",
-    credentials: "LLD (University of South Africa, Pretoria) · Chartered Arbitrator & Mediator",
+    credentials: "LLD (University of South Africa, Pretoria) · Chartered Arbitrator & Mediator · Commissioner for Oaths & Notary Public",
     bio: [
       "Dr. Christopher O. Kenyariri is the founding partner of DRCO Kenyariri Advocates LLP. He holds a Doctor of Laws (LLD) from the University of South Africa, Pretoria, and is an International Economic Law and Investment Law consultant.",
       "His practice sits at the intersection of law, trade and capital. He advises investors, multinational enterprises, governments and public bodies on structuring investments into Kenya and across Africa, on the protections available under international investment treaties and trade instruments, and on managing regulatory and dispute risk across borders.",
       "Clients value his ability to translate complex international frameworks into clear, practical advice — and his insistence on candour about risk. He leads the firm's strategy and remains personally involved in its most significant instructions.",
     ],
     education: ["Doctor of Laws (LLD), University of South Africa (UNISA), Pretoria"],
-    admissions: ["Advocate of the High Court of Kenya", "Chartered Arbitrator", "Accredited Mediator"],
+    admissions: [
+      "Advocate of the High Court of Kenya",
+      "Chartered Arbitrator",
+      "Accredited Mediator",
+      "Commissioner for Oaths",
+      "Notary Public",
+    ],
     practiceSlugs: [
       "international-economic-investment",
       "litigation-dispute-resolution",
@@ -408,4 +462,59 @@ export function getAdvocate(slug: string) {
 }
 export function getPost(slug: string) {
   return posts.find((p) => p.slug === slug);
+}
+
+export type Book = {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  author: string;
+  /** Price in Kenyan shillings. */
+  priceKes: number;
+  /** Cover image in /public/images. Falls back to a typeset cover when absent. */
+  cover?: string;
+  format: string;
+  pages: number;
+  language: string;
+  published: string;
+  isbn?: string;
+  /** Amazon ASIN, if the title is also listed there. */
+  asin?: string;
+  amazonUrl?: string;
+  blurb: string;
+  description: string[];
+  audience: string[];
+};
+
+export const books: Book[] = [
+  {
+    slug: "international-economic-law",
+    title: "International Economic Law",
+    author: "Dr. Christopher O. Kenyariri",
+    priceKes: 4500,
+    format: "Paperback",
+    pages: 350,
+    language: "English",
+    published: "2022-10-07",
+    isbn: "979-8356596834",
+    asin: "B0BHL5X4WQ",
+    amazonUrl: "https://www.amazon.com/INTERNATIONAL-ECONOMIC-LAW-CHRISTOPHER-KENYARIRI/dp/B0BHL5X4WQ",
+    blurb:
+      "An examination of the public international law governing transnational economic relations, and of how such rules might be given genuine legal authority.",
+    description: [
+      "International Economic Law examines the body of public international law that governs economic relations between states, enterprises and individuals across borders — and asks a harder question than most treatments of the subject: by what authority are those rules actually enforced?",
+      "Drawing on doctoral research and three decades of practice, the book sets out the nature and role of international economic law, traces how its institutions developed, and argues that a credible framework must account for economic, social and environmental concerns together rather than treating them as competing interests.",
+      "It is written for practitioners and students who need the doctrine, but also for policymakers who have to apply it where treaty protection, domestic regulation and development priorities meet.",
+    ],
+    audience: [
+      "Advocates and in-house counsel advising on cross-border trade and investment",
+      "Postgraduate students of international economic and investment law",
+      "Policymakers and regulators working on trade and investment frameworks",
+      "Arbitrators and advisers in investor–state matters",
+    ],
+  },
+];
+
+export function getBook(slug: string) {
+  return books.find((b) => b.slug === slug);
 }
